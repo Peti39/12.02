@@ -14,3 +14,18 @@ datasource db {
   provider = "mysql"
   url      = env("DATABASE_URL")
 }
+
+model User{
+  id Int @id @default(autoincrement())
+  email String @unique
+  password String
+  role String
+  nickname String
+  tokens Token[]
+}
+
+model Token{
+  token String @id
+  userId Int
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+}
